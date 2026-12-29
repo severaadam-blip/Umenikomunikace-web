@@ -2,7 +2,7 @@
 
 ## Co je v balíčku
 - `index.html`: celý web (jedna stránka)
-- `_worker.js`: obsluha formuláře. Zprávy chodí na severa.adam@gmail.com, m.severa56@gmail.com a m.severa@seznam.cz
+- `_worker.js`: obsluha formuláře. Zprávy chodí na martin.severa@umenikomunikace.com, adam.severa@umenikomunikace.com, severa.adam@gmail.com, m.severa56@gmail.com a m.severa@seznam.cz
 - `site-config.js`: jediný soubor s nastavením (Google Analytics a Turnstile)
 - `fonts/`, `images/`, `logo/`: písma (hostovaná přímo na webu), fotky, logo
 - `favicon.svg`, `apple-touch-icon.png`, `og-image.png`: ikony a náhled při sdílení
