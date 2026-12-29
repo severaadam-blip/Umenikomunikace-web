@@ -4,6 +4,8 @@
 
 ## Nabídka
 
+- [Mediální trénink](https://www.umenikomunikace.com/medialni-trenink.html): příprava na rozhovor, debatu a krizovou situaci, trénink na kameru se zpětnou vazbou.
+- [Firemní školení komunikace](https://www.umenikomunikace.com/firemni-skoleni-komunikace.html): interaktivní workshop pro firmy a týmy.
 - [Hromadné kurzy](https://www.umenikomunikace.com/#jak): interaktivní workshop pro firmy a týmy, 3 až 5 hodin podle počtu účastníků. Každý účastník se vyjádří na kameru a dostane zpětnou vazbu na obsah i formu projevu.
 - [Individuální kurzy](https://www.umenikomunikace.com/#jak): doporučeně 3 lekce po 2 hodinách s týdenním odstupem. Rétorika, větné konstrukce, rozpoznání manipulativních technik a argumentačních faulů.
 - [Pro koho](https://www.umenikomunikace.com/#pro-koho): manažeři (prezentace, jednání s klienty, investory i podřízenými), obchodní zástupci (schůzky, dialogy, prezentace), zastupitelé (obhajoba postojů, rozhovory s médii) a kdokoliv, kdo chce mluvit srozumitelně.
@@ -25,7 +27,15 @@
 
 - [Jak odpovědět na podsouvací otázku](https://www.umenikomunikace.com/navody/podsouvaci-otazky.html): šest technik proti sugestivním otázkám
 - [Řetěz parafrází](https://www.umenikomunikace.com/navody/retez-parafrazi.html): jak zastavit opakované přeformulování odpovědi
+- [12 chyb v rozhovoru s novinářem](https://www.umenikomunikace.com/navody/chyby-v-rozhovoru.html): otazník na konci, souvětí s ALE, no comment, vyplňování ticha
+- [Odpověď do 20 sekund](https://www.umenikomunikace.com/navody/kratke-odpovedi.html): krátké věty s tečkou, měřítka délky a tempa
+- [Jak změnit téma v rozhovoru](https://www.umenikomunikace.com/navody/zmena-tematu.html): posunout téma, vypíchnout důležitější, vynutit si otázku
+- [Vynucená odpověď](https://www.umenikomunikace.com/navody/vynucena-odpoved.html): když otázka chce jen souhlas
+- [Jak zahájit projev nebo prezentaci](https://www.umenikomunikace.com/navody/zahajeni-projevu.html): empatické úvodní věty, méně „já“, více „my“
+- [Argumentační fauly](https://www.umenikomunikace.com/navody/argumentacni-fauly.html): 22 faulů s příklady a jak reagovat
 - [Co je DARVO](https://www.umenikomunikace.com/navody/darvo.html): popřít, zaútočit, otočit role oběti a viníka
+
+Úplný text všech návodů a služeb: https://www.umenikomunikace.com/llms-full.txt
 
 ## Aplikace
 
@@ -33,7 +43,7 @@
 
 ## Lektor
 
-- [Martin Severa](https://www.umenikomunikace.com/#lektor): absolvent Filozofické fakulty a FTVS Univerzity Karlovy, dříve moderátor televizních zpravodajských relací, vedoucí oddělení mediálních studií na Mezinárodní konzervatoři Praha a externí lektor efektivní a krizové komunikace na Newton University.
+- [Martin Severa](https://www.umenikomunikace.com/lektor.html): absolvent Filozofické fakulty a FTVS Univerzity Karlovy, dříve moderátor televizních zpravodajských relací, vedoucí oddělení mediálních studií na Mezinárodní konzervatoři Praha a externí lektor efektivní a krizové komunikace na Newton University.
 
 ## Časté dotazy
 
