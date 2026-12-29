@@ -11,6 +11,8 @@
  */
 
 const RECIPIENTS = [
+  'martin.severa@umenikomunikace.com',
+  'adam.severa@umenikomunikace.com',
   'severa.adam@gmail.com',
   'm.severa56@gmail.com',
   'm.severa@seznam.cz',
