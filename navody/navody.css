@@ -48,5 +48,9 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 40px;font-size:14px;color:va
 .fq summary{cursor:pointer;padding:16px 0;font-weight:600}
 .fq p{margin:0 0 18px}
 .por{display:block;width:100%;max-width:320px;height:auto;margin:10px 0 20px}
+main img.ft{display:block;width:100%;height:auto;margin:28px 0}
+.ct{margin:0 0 18px;background:var(--card);border-left:4px solid var(--red);padding:18px 22px}
+.ct blockquote{margin:0 0 10px}
+.ct figcaption{font-size:15px;color:var(--muted)}
 h3+ .say,h3+p{margin-top:4px}
 @media (max-width:560px){.top nav{gap:12px;font-size:12px}}
