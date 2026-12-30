@@ -201,6 +201,10 @@ PORADI = ['podsouvaci-otazky', 'retez-parafrazi', 'chyby-v-rozhovoru', 'kratke-o
 NAV = {n['slug']: n for n in NAVODY}
 
 # ---------------------------------------------------------------- šablona
+# Adresy na webu jsou bez .html (servíruje je tak Cloudflare), soubory v repozitáři .html mají.
+def soubor(path):
+    return os.path.join(ROOT, path, 'index.html') if path.endswith('/') or not path else os.path.join(ROOT, path + '.html')
+
 def stranka(path, title, desc, h1, crumbs, body, ld, og_type='article', cta=True):
     url = W + path
     cr = ' / '.join(f'<a href="{u}">{t}</a>' if u else t for t, u in crumbs)
@@ -236,7 +240,7 @@ def stranka(path, title, desc, h1, crumbs, body, ld, og_type='article', cta=True
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)}</script>
 </head>
 <body>
-<header class="top"><div class="in"><a href="/"><img src="/logo/umeni-komunikace-logo-tmave.svg" alt="Umění komunikace" width="177" height="34"></a><nav aria-label="Navigace"><a href="/navody/">Návody</a><a href="/medialni-trenink.html">Mediální trénink</a><a href="{APP}">Aplikace</a><a href="/#kontakt">Kontakt</a></nav></div></header>
+<header class="top"><div class="in"><a href="/"><img src="/logo/umeni-komunikace-logo-tmave.svg" alt="Umění komunikace" width="177" height="34"></a><nav aria-label="Navigace"><a href="/navody/">Návody</a><a href="/medialni-trenink">Mediální trénink</a><a href="{APP}">Aplikace</a><a href="/#kontakt">Kontakt</a></nav></div></header>
 <main>
 <div class="crumb">{cr}</div>
 <article>
@@ -245,13 +249,11 @@ def stranka(path, title, desc, h1, crumbs, body, ld, og_type='article', cta=True
 </article>
 {cta_html}
 </main>
-<footer>© Umění komunikace · kurzy efektivní komunikace a mediální trénink · Kongresové centrum Praha, vchod 5 · <a href="/">Hlavní stránka</a> · <a href="/lektor.html">Lektor</a> · <a href="/navody/">Návody</a> · <a href="/zasady-ochrany-udaju.html">Ochrana údajů</a></footer>
+<footer>© Umění komunikace · kurzy efektivní komunikace a mediální trénink · Kongresové centrum Praha, vchod 5 · <a href="/">Hlavní stránka</a> · <a href="/lektor">Lektor</a> · <a href="/navody/">Návody</a> · <a href="/zasady-ochrany-udaju">Ochrana údajů</a></footer>
 </body>
 </html>
 '''
-    p = os.path.join(ROOT, path or 'index.html')
-    if path.endswith('/'):
-        p = os.path.join(ROOT, path, 'index.html')
+    p = soubor(path)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, 'w', encoding='utf-8').write(doc)
 
@@ -259,11 +261,11 @@ AUTOR = {"@id": W + "#person"}
 VYDAVATEL = {"@id": W + "#sluzba"}
 
 for n in NAVODY:
-    path = f'navody/{n["slug"]}.html'
+    path = f'navody/{n["slug"]}'
     url = W + path
-    rel = ''.join(f'<li><a href="/navody/{s}.html">{NAV[s]["h1"]}</a></li>' for s in n['souvisi'])
+    rel = ''.join(f'<li><a href="/navody/{s}">{NAV[s]["h1"]}</a></li>' for s in n['souvisi'])
     cv = f'<p class="meta">Procvičit si to můžete v <a href="{APP}">aplikaci</a> ve cvičení {n["cviceni"]}.</p>' if n['cviceni'] else ''
-    body = (f'<p class="meta">Autor: <a href="/lektor.html">Martin Severa</a>, lektor mediální a krizové komunikace · aktualizováno {int(DATUM[8:])}. {int(DATUM[5:7])}. {DATUM[:4]}</p>'
+    body = (f'<p class="meta">Autor: <a href="/lektor">Martin Severa</a>, lektor mediální a krizové komunikace · aktualizováno {int(DATUM[8:])}. {int(DATUM[5:7])}. {DATUM[:4]}</p>'
             + shrnuti(n['kratce']) + n['body'] + cv + f'<h2>Související návody</h2><ul>{rel}</ul>')
     ld = [{"@type": "Article", "@id": url + "#clanek", "headline": n['h1'], "description": n['desc'], "url": url,
            "inLanguage": "cs", "datePublished": n['publikovano'], "dateModified": DATUM, "author": AUTOR, "publisher": VYDAVATEL,
@@ -271,13 +273,13 @@ for n in NAVODY:
            "abstract": ' '.join(n['kratce'])}]
     stranka(path, n['title'], n['desc'], n['h1'], [('Umění komunikace', '/'), ('Návody', '/navody/'), (n['h1'], None)], body, ld)
 
-items = ''.join(f'<a href="/navody/{s}.html"><b>{NAV[s]["h1"]}</b><span>{NAV[s]["desc"]}</span></a>' for s in PORADI)
+items = ''.join(f'<a href="/navody/{s}"><b>{NAV[s]["h1"]}</b><span>{NAV[s]["desc"]}</span></a>' for s in PORADI)
 stranka('navody/', 'Návody: mediální trénink a efektivní komunikace | Umění komunikace',
   'Praktické návody z kurzů efektivní komunikace a mediálního tréninku: podsouvací otázky, řetěz parafrází, chyby v rozhovoru, změna tématu, argumentační fauly, DARVO a další.',
   'Návody', [('Umění komunikace', '/'), ('Návody', None)],
   f'<p class="lead">Krátké praktické návody z našich kurzů efektivní komunikace a mediálního tréninku. Každý si můžete hned procvičit v bezplatné <a href="{APP}">aplikaci</a>.</p><div class="list">{items}</div>',
   [{"@type": "CollectionPage", "@id": W + "navody/#stranka", "name": "Návody", "url": W + "navody/", "inLanguage": "cs", "isPartOf": {"@id": W + "#website"},
-    "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i, "url": W + f"navody/{s}.html", "name": NAV[s]['h1']} for i, s in enumerate(PORADI, 1)]}}],
+    "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i, "url": W + f"navody/{s}", "name": NAV[s]['h1']} for i, s in enumerate(PORADI, 1)]}}],
   og_type='website', cta=False)
 
 # ---------------------------------------------------------------- služby a lektor
@@ -295,23 +297,23 @@ FAQ_MT = [
  ('Kde trénink probíhá?', MISTO),
  ('Kolik mediální trénink stojí?', 'Cena závisí na rozsahu a počtu účastníků. Pošlete nezávaznou poptávku přes formulář a připravíme nabídku na míru.'),
 ]
-url = W + 'medialni-trenink.html'
-stranka('medialni-trenink.html', 'Mediální trénink: příprava na rozhovor, debatu a kameru | Umění komunikace',
+url = W + 'medialni-trenink'
+stranka('medialni-trenink', 'Mediální trénink: příprava na rozhovor, debatu a kameru | Umění komunikace',
   'Mediální trénink s bývalým moderátorem televizního zpravodajství. Příprava na rozhovor, debatu i krizovou situaci, natáčení na kameru a zpětná vazba. Praha, u vás i online.',
   'Mediální trénink', [('Umění komunikace', '/'), ('Mediální trénink', None)],
   shrnuti(['Příprava na rozhovor, debatu, panelovou diskusi nebo krizovou situaci.', 'Odpovědi trénujete na kameru a ze záznamu dostanete konkrétní zpětnou vazbu.', 'Vede ho bývalý moderátor televizního zpravodajství a lektor krizové komunikace.', 'Většinou v Praze ve vlastním studiu, nebo u vás a online.'])
   + '<p class="lead">Mediální trénink je příprava na chvíli, kdy na vás míří kamera a mikrofon. Naučíte se mluvit krátce a důvěryhodně, udržet své hlavní sdělení a nenechat se zatlačit nepříjemnou nebo podsouvací otázkou.</p>'
   '<h2>Co trénujeme</h2><ul>'
-  '<li><a href="/navody/podsouvaci-otazky.html">Odpovědi na podsouvací a sugestivní otázky</a></li>'
-  '<li><a href="/navody/retez-parafrazi.html">Jak zastavit řetěz parafrází</a> („Chcete tím říct…“)</li>'
-  '<li><a href="/navody/kratke-odpovedi.html">Krátké odpovědi do 20 sekund</a>, které přežijí střih</li>'
-  '<li><a href="/navody/zmena-tematu.html">Převedení řeči na vlastní téma</a></li>'
-  '<li><a href="/navody/chyby-v-rozhovoru.html">Chyby, které novinářům nabízejí titulek</a>: otazník na konci, souvětí s ALE, „no comment“</li>'
-  '<li><a href="/navody/argumentacni-fauly.html">Rozpoznání argumentačních faulů</a> a manipulativních technik včetně <a href="/navody/darvo.html">DARVO</a></li>'
+  '<li><a href="/navody/podsouvaci-otazky">Odpovědi na podsouvací a sugestivní otázky</a></li>'
+  '<li><a href="/navody/retez-parafrazi">Jak zastavit řetěz parafrází</a> („Chcete tím říct…“)</li>'
+  '<li><a href="/navody/kratke-odpovedi">Krátké odpovědi do 20 sekund</a>, které přežijí střih</li>'
+  '<li><a href="/navody/zmena-tematu">Převedení řeči na vlastní téma</a></li>'
+  '<li><a href="/navody/chyby-v-rozhovoru">Chyby, které novinářům nabízejí titulek</a>: otazník na konci, souvětí s ALE, „no comment“</li>'
+  '<li><a href="/navody/argumentacni-fauly">Rozpoznání argumentačních faulů</a> a manipulativních technik včetně <a href="/navody/darvo">DARVO</a></li>'
   '<li>Řeč těla, výraz a intonace na kameře</li></ul>'
   '<h2>Jak trénink probíhá</h2><ol><li><b>Vyjádříte se na kameru.</b> Odpovídáte na otázky jako ve vysílání, včetně těch nepříjemných.</li><li><b>Uvidíte sami sebe.</b> Záznam společně rozebereme: obsah, formu, tempo, řeč těla.</li><li><b>Společně zlepšujeme.</b> Najdeme formulace, které vám sedí, a odpověď natočíme znovu.</li></ol>'
-  '<p>Trénink je možný jako individuální kurz (doporučeně 3 lekce po 2 hodinách s týdenním odstupem), jako rychlá příprava před konkrétním vystoupením, nebo jako <a href="/firemni-skoleni-komunikace.html">workshop pro tým</a>.</p>'
-  '<h2>Kdo trénink vede</h2><p><a href="/lektor.html">Martin Severa</a>, bývalý moderátor televizních zpravodajských relací, vedoucí oddělení mediálních studií na Mezinárodní konzervatoři Praha a externí lektor efektivní a krizové komunikace na Newton University.</p>'
+  '<p>Trénink je možný jako individuální kurz (doporučeně 3 lekce po 2 hodinách s týdenním odstupem), jako rychlá příprava před konkrétním vystoupením, nebo jako <a href="/firemni-skoleni-komunikace">workshop pro tým</a>.</p>'
+  '<h2>Kdo trénink vede</h2><p><a href="/lektor">Martin Severa</a>, bývalý moderátor televizních zpravodajských relací, vedoucí oddělení mediálních studií na Mezinárodní konzervatoři Praha a externí lektor efektivní a krizové komunikace na Newton University.</p>'
   + faq_html(FAQ_MT),
   [{"@type": "Service", "@id": url + "#sluzba", "name": "Mediální trénink", "serviceType": "Mediální trénink", "url": url,
     "description": "Příprava na vystupování v médiích: rozhovory, debaty, panelové diskuse a krizové situace. Trénink odpovědí na kameru se zpětnou vazbou.",
@@ -325,16 +327,16 @@ FAQ_FS = [
  ('Kde workshop probíhá?', MISTO),
  ('Kolik firemní školení stojí?', 'Cena závisí na délce a počtu účastníků. Pošlete nezávaznou poptávku přes formulář a připravíme nabídku na míru.'),
 ]
-url = W + 'firemni-skoleni-komunikace.html'
-stranka('firemni-skoleni-komunikace.html', 'Firemní školení komunikace a prezentačních dovedností | Umění komunikace',
+url = W + 'firemni-skoleni-komunikace'
+stranka('firemni-skoleni-komunikace', 'Firemní školení komunikace a prezentačních dovedností | Umění komunikace',
   'Interaktivní workshop efektivní komunikace pro firmy a týmy: prezentace, jednání, argumentace a vystupování v médiích. Každý účastník na kameru se zpětnou vazbou. 3 až 5 hodin.',
   'Firemní školení komunikace', [('Umění komunikace', '/'), ('Firemní školení komunikace', None)],
   shrnuti(['Interaktivní workshop pro firmy a týmy, 3 až 5 hodin podle počtu účastníků.', 'Každý účastník se vyjádří na kameru a dostane jasnou zpětnou vazbu.', 'Obsah přizpůsobíme potřebám vaší skupiny.', 'U nás ve studiu v Praze, u vás ve firmě, nebo online.'])
   + '<p class="lead">Hromadné kurzy probíhají formou přednášky, ve které nechybí interaktivita. Každý účastník má možnost vyjádřit se na kameru, aby dostal jasnou zpětnou vazbu. Na základě nahrávky pak společně zlepšujeme obsah i formu projevu.</p>'
   '<h2>Pro koho</h2><ul><li><b>Manažeři:</b> prezentace, jednání s klienty, investory i podřízenými.</li><li><b>Obchodní týmy:</b> pracovní schůzky, dialogy, prezentace.</li><li><b>Mluvčí a vedení:</b> rozhovory s médii, krizové situace.</li><li><b>Kdokoliv ve firmě,</b> kdo chce mluvit srozumitelně a bez slovního plevelu.</li></ul>'
-  '<h2>Co se účastníci naučí</h2><ul><li>Vyjadřovat se důvěryhodně a ve <a href="/navody/kratke-odpovedi.html">krátkých větách</a></li><li>Prosadit své téma v diskusi a <a href="/navody/zmena-tematu.html">vrátit se ke svému sdělení</a></li><li>Zbavit se slovní vaty a <a href="/navody/chyby-v-rozhovoru.html">typických chyb v odpovědi</a></li><li>Čelit nepříjemným a <a href="/navody/podsouvaci-otazky.html">podsouvacím otázkám</a></li><li>Rozpoznat <a href="/navody/argumentacni-fauly.html">argumentační fauly</a> a manipulativní techniky</li><li><a href="/navody/zahajeni-projevu.html">Zahájit prezentaci</a> tak, aby lidé poslouchali</li></ul>'
+  '<h2>Co se účastníci naučí</h2><ul><li>Vyjadřovat se důvěryhodně a ve <a href="/navody/kratke-odpovedi">krátkých větách</a></li><li>Prosadit své téma v diskusi a <a href="/navody/zmena-tematu">vrátit se ke svému sdělení</a></li><li>Zbavit se slovní vaty a <a href="/navody/chyby-v-rozhovoru">typických chyb v odpovědi</a></li><li>Čelit nepříjemným a <a href="/navody/podsouvaci-otazky">podsouvacím otázkám</a></li><li>Rozpoznat <a href="/navody/argumentacni-fauly">argumentační fauly</a> a manipulativní techniky</li><li><a href="/navody/zahajeni-projevu">Zahájit prezentaci</a> tak, aby lidé poslouchali</li></ul>'
   '<h2>Průběh workshopu</h2><ol><li>Zlepšení kvality projevu.</li><li>Interaktivní trénink s cílem aplikovat komunikační techniky do praxe.</li><li>Přizpůsobení obsahu kurzu podle konkrétních potřeb skupiny.</li></ol>'
-  '<p>Po workshopu mohou účastníci trénovat dál v <a href="' + APP + '">bezplatné aplikaci</a>. Pro jednotlivce nabízíme také <a href="/medialni-trenink.html">individuální mediální trénink</a>.</p>'
+  '<p>Po workshopu mohou účastníci trénovat dál v <a href="' + APP + '">bezplatné aplikaci</a>. Pro jednotlivce nabízíme také <a href="/medialni-trenink">individuální mediální trénink</a>.</p>'
   + faq_html(FAQ_FS),
   [{"@type": "Service", "@id": url + "#sluzba", "name": "Firemní školení komunikace", "serviceType": "Firemní školení efektivní komunikace", "url": url,
     "description": "Interaktivní workshop efektivní komunikace pro firmy a týmy, 3 až 5 hodin, natáčení každého účastníka na kameru se zpětnou vazbou.",
@@ -342,15 +344,15 @@ stranka('firemni-skoleni-komunikace.html', 'Firemní školení komunikace a prez
     "audience": {"@type": "BusinessAudience", "audienceType": "firmy a týmy"}},
    faq_ld(url, FAQ_FS)], og_type='website')
 
-url = W + 'lektor.html'
-stranka('lektor.html', 'Martin Severa: lektor mediální a krizové komunikace | Umění komunikace',
+url = W + 'lektor'
+stranka('lektor', 'Martin Severa: lektor mediální a krizové komunikace | Umění komunikace',
   'Martin Severa, bývalý moderátor televizního zpravodajství, vedoucí oddělení mediálních studií na Mezinárodní konzervatoři Praha a lektor krizové komunikace na Newton University.',
   'Martin Severa', [('Umění komunikace', '/'), ('Lektor', None)],
   '<p class="lead">Lektor efektivní, mediální a krizové komunikace. Dříve moderátor televizních zpravodajských relací, dnes pedagog a autor tří knih.</p>'
   '<img class="por" src="/images/martin-severa.webp" alt="Martin Severa" width="472" height="591">'
   '<h2>Profil</h2><ul><li>Absolvent Filozofické fakulty a Fakulty tělesné výchovy a sportu Univerzity Karlovy.</li><li>Dlouhodobě působí jako pedagog.</li><li>Dříve moderátor televizních zpravodajských relací.</li><li>Vedoucí oddělení mediálních studií na Mezinárodní konzervatoři Praha.</li><li>Externí lektor efektivní a krizové komunikace na Newton University v Praze.</li><li>Své působení v médiích zúročil ve třech knihách.</li></ul>'
   '<h2>Na co se zaměřuje</h2><p>Lekce jsou určené především pro manažery, podnikatele a účastníky mediálních diskusí. Zaměřují se na důvěryhodné vyjadřování, práci s nepříjemnými a podsouvacími otázkami, rozpoznávání manipulativních technik a argumentačních faulů a na projev před kamerou.</p>'
-  '<ul><li><a href="/medialni-trenink.html">Mediální trénink</a></li><li><a href="/firemni-skoleni-komunikace.html">Firemní školení komunikace</a></li><li><a href="/navody/">Návody</a></li><li><a href="/#reference">Reference od klientů</a></li><li><a href="https://www.linkedin.com/in/martin-severa-043647387/">LinkedIn</a></li></ul>',
+  '<ul><li><a href="/medialni-trenink">Mediální trénink</a></li><li><a href="/firemni-skoleni-komunikace">Firemní školení komunikace</a></li><li><a href="/navody/">Návody</a></li><li><a href="/#reference">Reference od klientů</a></li><li><a href="https://www.linkedin.com/in/martin-severa-043647387/">LinkedIn</a></li></ul>',
   [{"@type": "ProfilePage", "@id": url + "#stranka", "url": url, "inLanguage": "cs", "dateModified": DATUM, "mainEntity": AUTOR, "isPartOf": {"@id": W + "#website"}}],
   og_type='profile')
 
@@ -358,13 +360,13 @@ print('Hotovo:', len(NAVODY), 'návodů + rozcestník, 2 služby, lektor')
 
 # ---------------------------------------------------------------- sitemap.xml a llms-full.txt
 import re
-STRANKY = ['', 'medialni-trenink.html', 'firemni-skoleni-komunikace.html', 'lektor.html', 'navody/'] + [f'navody/{s}.html' for s in PORADI] + ['zasady-ochrany-udaju.html']
+STRANKY = ['', 'medialni-trenink', 'firemni-skoleni-komunikace', 'lektor', 'navody/'] + [f'navody/{s}' for s in PORADI] + ['zasady-ochrany-udaju']
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
     f'  <url><loc>{W}{u}</loc><lastmod>{DATUM}</lastmod></url>\n' for u in STRANKY) + '</urlset>\n'
 open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write(sm)
 
 def text(path):
-    s = open(os.path.join(ROOT, path, 'index.html') if path.endswith('/') else os.path.join(ROOT, path), encoding='utf-8').read()
+    s = open(soubor(path), encoding='utf-8').read()
     s = s[s.find('<article>'):s.find('</article>')]
     s = re.sub(r'<h1>(.*?)</h1>', r'\n# \1\n', s)
     s = re.sub(r'<h2>(.*?)</h2>', r'\n## \1\n', s)
@@ -381,7 +383,7 @@ def text(path):
 full = ('# Umění komunikace: úplný text návodů a služeb\n\n> Kurzy efektivní komunikace, mediální trénink a krizová komunikace v češtině. '
         'Lektor Martin Severa. Studio: Kongresové centrum Praha, vchod 5, 5. května 1640/65, Praha 4. Web https://www.umenikomunikace.com/, '
         'bezplatná aplikace https://app.umenikomunikace.com/. Stručný přehled je v https://www.umenikomunikace.com/llms.txt.\n')
-for u in ['medialni-trenink.html', 'firemni-skoleni-komunikace.html', 'lektor.html'] + [f'navody/{s}.html' for s in PORADI]:
+for u in ['medialni-trenink', 'firemni-skoleni-komunikace', 'lektor'] + [f'navody/{s}' for s in PORADI]:
     full += f'\n\n---\nZdroj: {W}{u}\n' + text(u)
 open(os.path.join(ROOT, 'llms-full.txt'), 'w', encoding='utf-8').write(full + '\n')
 print('sitemap.xml a llms-full.txt hotové')

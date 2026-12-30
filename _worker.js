@@ -124,8 +124,12 @@ export default {
     const url = new URL(request.url);
     const { pathname } = url;
     // Jedna adresa webu pro vyhledávače: umenikomunikace.com -> www.umenikomunikace.com (trvalé přesměrování)
-    if (url.hostname === 'umenikomunikace.com') {
-      url.hostname = 'www.umenikomunikace.com';
+    // Adresy stránek jsou bez .html: /lektor.html -> /lektor, /navody/index.html -> /navody/ (jinak by Cloudflare přesměroval jen dočasně, 307)
+    const jinaDomena = url.hostname === 'umenikomunikace.com';
+    const cistaCesta = pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+    if (jinaDomena || cistaCesta !== pathname) {
+      if (jinaDomena) url.hostname = 'www.umenikomunikace.com';
+      url.pathname = cistaCesta;
       return Response.redirect(url.toString(), 301);
     }
     if (pathname === '/api/contact') {
