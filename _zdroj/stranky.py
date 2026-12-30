@@ -10,6 +10,7 @@ DATUM = '2026-12-29'
 # Stránky, jejichž text se měnil později než DATUM. Datum se propíše do stránky, JSON-LD a sitemap.xml.
 UPRAVENO = {
     'medialni-trenink': '2026-12-30',
+    'firemni-skoleni-komunikace': '2026-12-30',
     'navody/darvo': '2026-12-30',
     'navody/podsouvaci-otazky': '2026-12-30',
 }
@@ -317,6 +318,7 @@ FAQ_MT = [
  ('Co je mediální trénink?', 'Příprava na vystupování v médiích: rozhovory, debaty a panelové diskuse. Trénujete odpovědi na kameru, včetně nepříjemných a podsouvacích otázek, a ze záznamu dostanete konkrétní zpětnou vazbu k obsahu i formě projevu.'),
  ('Jaký je rozdíl mezi mediálním tréninkem, media trainingem a mediálním školením?', 'V zásadě žádný. Media training je anglický název pro mediální trénink, často se píše i media trénink. Mediálním školením nebo mediálním kurzem se obvykle myslí totéž, jen častěji pro skupinu. U nás si můžete vybrat individuální mediální lekce i workshop pro tým.'),
  ('Pro koho je mediální trénink?', 'Pro manažery, tiskové mluvčí firem a institucí, zastupitele a politiky, odborníky, kteří vystupují v médiích, a pro každého, koho čeká rozhovor, debata nebo panelová diskuse.'),
+ ('Je trénink vhodný, i když nevystupuji v médiích?', 'Ano. Stejné komunikační techniky využijete v panelové diskusi, při prezentaci, na jednání i při veřejném vystupování. Pracujeme na situacích, které vás opravdu čekají.'),
  ('Kolik mediálních lekcí potřebuji?', 'Individuální kurz doporučujeme jako 3 lekce po 2 hodinách s týdenním odstupem. Před konkrétním vystoupením pomůže i jednorázová příprava.'),
  ('Pomůžete mi rychle před rozhovorem?', 'Ano. I s předstihem několika dní projdeme základní principy, natočíme cvičné odpovědi a dostanete jasný návod, čeho se držet a čemu se vyhnout.'),
  ('Kde trénink probíhá?', MISTO),
@@ -332,23 +334,33 @@ def foto(soub, alt, w, h):
 REF_MT = (
   citace('Děkuji za profesionální přípravu k mému vystoupení v TV debatě s Václavem Moravcem. Vaše kurzy byly pro mne velkým přínosem.', 'MUDr. Zdeněk Mrozek', 'viceprezident České lékařské komory')
   + citace('Kurz mediálního vystupování a komunikace s Martinem Severou byl pro mě především velmi praktický. Pracovali jsme s reálnými otázkami z politických debat a rozhovorů, včetně těch nepříjemných nebo záměrně podsouvajících. […] Oceňuji konkrétní techniky a formulace, díky kterým dokážu lépe vystavět odpověď, udržet vlastní téma a nenechat se otázkou zatlačit jinam.', 'Hana Novotná', 'zastupitelka Praha 8')
-  + citace('Cením si okamžité reakce na mou akutní potřebu, kdy mě Martin po zjištění, že mě v řádu 2 dní čeká moje první panelová diskuze, provedl základními principy a dal mi užitečný návod, čeho se držet a čeho se vyvarovat. Přidaná hodnota je nesporně v možnosti se následně vidět na natočených sekvencích.', 'Nicola Koldová', 'Škoda Auto')
-  + citace('Profesionálně připravený kurz nabídl vyvážený poměr teorie a praktických cvičení s kamerou, doplněný okamžitou zpětnou vazbou.', 'Dušan Pavlů', 'ředitel marketingu OVB Allfinanz'))
+  + citace('Cením si okamžité reakce na mou akutní potřebu, kdy mě Martin po zjištění, že mě v řádu 2 dní čeká moje první panelová diskuze, provedl základními principy a dal mi užitečný návod, čeho se držet a čeho se vyvarovat. Přidaná hodnota je nesporně v možnosti se následně vidět na natočených sekvencích. V návazných lekcích jsme se věnovali vybraným komunikačním technikám - pro mě super, že probíhalo na mých reálných situacích.', 'Nicola Koldová', 'Škoda Auto')
+  + citace('Profesionálně připravený kurz nabídl vyvážený poměr teorie a praktických cvičení s kamerou, doplněný okamžitou zpětnou vazbou.', 'Dušan Pavlů', 'ředitel marketingu OVB Allfinanz')
+  + citace('Ještě jednou si Vám dovoluji poděkovat za Váš trénink v mých začátcích. Byť jsem po každé lekci byl zničen a připadal si jako prvňáček, stále z této přípravy těžím.', 'Jaromír Dědeček', 'radní Královéhradeckého kraje'))
+REF_FS = (
+  citace('Školení o efektivní a krizové komunikaci bylo pro nás velkým přínosem. Díky spoustě praktických příkladů a konkrétních situací, jsme si uvědomili, jaké máme komunikační návyky a jak by se daly zlepšit a využít v praxi.', 'Ilona Semrádová', 'starostka Pece pod Sněžkou')
+  + citace('Na rozdíl od jiných kurzů, kde je většinou více teorie než praxe, zde jsem dostala okamžitou zpětnou vazbu a mohla jsem hned upravovat svůj projev.', 'Zuzana Vandam', 'radní města Uherské Hradiště')
+  + citace('Kurz byl pro mě užitečný a nejvíce jsem na něm oceňovala možnost natočení vlastní komunikace na audio/video s následným zhodnocením a komentářem, tato interaktivita byla, myslím si, velmi přínosná.', 'MUDr. Lenka Überallová', 'doktorka nemocnice v Uherském Hradišti'))
 
 url = W + 'medialni-trenink'
-stranka('medialni-trenink', 'Mediální trénink a mediální školení na kameru, Praha | Umění komunikace',
-  'Mediální trénink (media training) s bývalým moderátorem televizního zpravodajství. Příprava na rozhovor, debatu i krizovou komunikaci s médii. Praha, u vás i online.',
+stranka('medialni-trenink', 'Mediální trénink a školení: rozhovory, debaty, panely | Umění komunikace',
+  'Mediální trénink (media training) s bývalým TV moderátorem. Příprava na rozhovor, debatu, panelovou diskusi i veřejné vystupování. Praha, u vás i online.',
   'Mediální trénink', [('Umění komunikace', '/'), ('Mediální trénink', None)],
-  shrnuti(['Příprava na rozhovor, televizní debatu, panelovou diskusi nebo krizovou situaci.', 'Odpovědi trénujete na kameru a ze záznamu dostanete konkrétní zpětnou vazbu.', 'Individuální mediální lekce, rychlá příprava před vystoupením, nebo mediální školení pro tým.', 'Vede ho bývalý moderátor televizního zpravodajství a lektor krizové komunikace.', 'Většinou v Praze ve vlastním studiu, nebo u vás a online.'])
-  + '<p class="lead">Mediální trénink je příprava na chvíli, kdy na vás míří kamera a mikrofon. Naučíte se mluvit krátce a důvěryhodně, udržet své hlavní sdělení a nenechat se zatlačit nepříjemnou nebo podsouvací otázkou.</p>'
-  '<p>Možná hledáte media training, mediální kurz nebo školení komunikace s médii. Jde o totéž: nácvik vystupování v médiích na reálných otázkách, s kamerou a s lektorem, který roky seděl na druhé straně jako moderátor.</p>'
+  shrnuti(['Příprava na rozhovor, televizní debatu, panelovou diskusi nebo krizovou situaci.', 'Komunikační techniky trénujete na vlastních situacích, se záznamem a konkrétní zpětnou vazbou.', 'Využijete je i mimo kameru: na veřejnosti, při prezentaci nebo na jednání.', 'Individuální mediální lekce, rychlá příprava před vystoupením, nebo mediální školení pro tým.', 'Vede ho bývalý moderátor televizního zpravodajství a lektor krizové komunikace.', 'Většinou v Praze ve vlastním studiu, nebo u vás a online.'])
+  + '<p class="lead">Mediální trénink je příprava na chvíli, kdy vás poslouchají druzí a záleží na každé větě: v rozhovoru, v debatě, na pódiu i na jednání. Naučíte se mluvit krátce a důvěryhodně, udržet své hlavní sdělení a nenechat se zatlačit nepříjemnou nebo podsouvací otázkou.</p>'
+  '<p>Možná hledáte media training, mediální kurz nebo školení komunikace s médii. Jde o totéž: nácvik vystupování v médiích i na veřejnosti na reálných otázkách, s lektorem, který roky seděl na druhé straně jako moderátor.</p>'
   + foto('foto-04.webp', 'Mediální trénink ve studiu: účastník odpovídá na kameru, lektor sleduje záznam', 1600, 1200) +
   '<h2>Na co vás připravíme</h2>'
   '<h3>Rozhovor s novinářem</h3><p>Připravíte si hlavní sdělení a naučíte se ho říct <a href="/navody/kratke-odpovedi">do 20 sekund</a>, aby přežilo střih. Odnaučíte se <a href="/navody/chyby-v-rozhovoru">chyby, které novinářům nabízejí titulek</a>: otazník na konci věty, souvětí s ALE nebo „no comment“.</p>'
-  '<h3>Televizní debata a panelová diskuse</h3><p>Nacvičíte si, jak <a href="/navody/zmena-tematu">převést řeč na vlastní téma</a>, jak poznat <a href="/navody/argumentacni-fauly">argumentační fauly</a> a manipulativní techniky včetně <a href="/navody/darvo">DARVO</a> a jak na ně v klidu reagovat.</p>'
+  '<h3>Televizní a politická debata</h3><p>Nacvičíte si, jak <a href="/navody/zmena-tematu">převést řeč na vlastní téma</a>, jak poznat <a href="/navody/argumentacni-fauly">argumentační fauly</a> a manipulativní techniky včetně <a href="/navody/darvo">DARVO</a> a jak na ně v klidu reagovat.</p>'
   '<h3>Nepříjemné a podsouvací otázky</h3><p>Vyzkoušíte si odpovědi na <a href="/navody/podsouvaci-otazky">sugestivní a podsouvací otázky</a>, na <a href="/navody/vynucena-odpoved">otázky, které chtějí jen váš souhlas</a>, i to, jak zastavit <a href="/navody/retez-parafrazi">řetěz parafrází</a> („Chcete tím říct…“).</p>'
   '<h3>Krizová komunikace s médii</h3><p>Když se něco pokazí, rozhodují první věty. Trénujeme, jak problém uznat bez výmluv, opřít se o fakta a říct, co uděláte dál.</p>'
   '<h3>Vystupování před kamerou</h3><p>Řeč těla, výraz, tempo a intonace. Na záznamu uvidíte to, co vidí divák, a odpověď si hned natočíte znovu.</p>'
+  '<h2>Nejen před kamerou</h2><p>Stejné komunikační techniky fungují všude, kde mluvíte před lidmi nebo pod tlakem. Kameru při tréninku používáme hlavně jako zrcadlo: na záznamu uvidíte, co zlepšit.</p>'
+  '<h3>Panelová diskuse a konference</h3><p>Připravíte si hlavní myšlenky, naučíte se vstoupit do diskuse, udržet své téma a odpovědět i na otázku, kterou jste nečekali. Pomůžeme i ve chvíli, kdy vás první panelová diskuse čeká za pár dní.</p>'
+  '<h3>Veřejné vystupování a prezentace</h3><p>Natrénujete <a href="/navody/zahajeni-projevu">zahájení projevu</a>, srozumitelnou stavbu myšlenek a mluvený projev bez slovního plevelu. Hodí se pro přednášku, prezentaci i proslov.</p>'
+  '<h3>Jednání a obtížné rozhovory</h3><p>Nacvičíte si jednání s klienty, investory i podřízenými, reakce na nepříjemné otázky a to, jak předcházet nedorozumění.</p>'
+  '<h3>Zastupitelstvo a setkání s občany</h3><p>Obhájíte svůj postoj, udržíte věcnou argumentaci a nenecháte se vyprovokovat.</p>'
   '<h2>Jak trénink probíhá</h2><ol><li><b>Vyjádříte se na kameru.</b> Odpovídáte na otázky jako ve vysílání, včetně těch nepříjemných.</li><li><b>Uvidíte sami sebe.</b> Záznam společně rozebereme: obsah, formu, tempo, řeč těla.</li><li><b>Společně zlepšujeme.</b> Najdeme formulace, které vám sedí, a odpověď natočíme znovu.</li></ol>'
   '<h2>Mediální lekce, rychlá příprava, nebo školení pro tým</h2><ul>'
   '<li><b>Individuální mediální lekce:</b> doporučujeme 3 lekce po 2 hodinách s týdenním odstupem. Pracujeme na vašich tématech a situacích.</li>'
@@ -385,6 +397,7 @@ stranka('firemni-skoleni-komunikace', 'Firemní školení komunikace a prezenta�
   '<h2>Co se účastníci naučí</h2><ul><li>Vyjadřovat se důvěryhodně a ve <a href="/navody/kratke-odpovedi">krátkých větách</a></li><li>Prosadit své téma v diskusi a <a href="/navody/zmena-tematu">vrátit se ke svému sdělení</a></li><li>Zbavit se slovní vaty a <a href="/navody/chyby-v-rozhovoru">typických chyb v odpovědi</a></li><li>Čelit nepříjemným a <a href="/navody/podsouvaci-otazky">podsouvacím otázkám</a></li><li>Rozpoznat <a href="/navody/argumentacni-fauly">argumentační fauly</a> a manipulativní techniky</li><li><a href="/navody/zahajeni-projevu">Zahájit prezentaci</a> tak, aby lidé poslouchali</li></ul>'
   '<h2>Průběh workshopu</h2><ol><li>Zlepšení kvality projevu.</li><li>Interaktivní trénink s cílem aplikovat komunikační techniky do praxe.</li><li>Přizpůsobení obsahu kurzu podle konkrétních potřeb skupiny.</li></ol>'
   '<p>Po workshopu mohou účastníci trénovat dál v <a href="' + APP + '">bezplatné aplikaci</a>. Pro jednotlivce nabízíme také <a href="/medialni-trenink">individuální mediální trénink</a>.</p>'
+  '<h2>Co říkají účastníci</h2>' + REF_FS + '<p><a href="/#reference">Všechny reference</a></p>'
   + faq_html(FAQ_FS),
   [{"@type": "Service", "@id": url + "#sluzba", "name": "Firemní školení komunikace", "serviceType": "Firemní školení efektivní komunikace", "url": url,
     "description": "Interaktivní workshop efektivní komunikace pro firmy a týmy, 3 až 5 hodin, natáčení každého účastníka na kameru se zpětnou vazbou.",
